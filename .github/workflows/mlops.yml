@@ -1,8 +1,6 @@
 name: MLOps Pipeline
 
-on:
-  push:
-    branches: [ "main" ]
+on: push
 
 jobs:
   build:
@@ -15,20 +13,18 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v4
         with:
-          python-version: "3.9"
+          python-version: '3.9'
 
-      # ✅ YEH STEP YAHAN AAYEGA (Setup Python ke baad)
       - name: Install Dependencies
         run: |
           pip install -r requirements.txt
           pip install pytest
 
       - name: Run Tests
-        run: pytest
+        run: pytest -v
 
       - name: Run App
         run: python app.py
 
       - name: Train Model
         run: python train.py
-      
