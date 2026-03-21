@@ -9,26 +9,26 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout Code
-      uses: actions/checkout@v3
+      - name: Checkout Code
+        uses: actions/checkout@v3
 
-    - name: Setup Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: "3.9"
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.9"
 
-    - name: Install Dependencies
-      run: |
-        pip install -r requirements.txt
+      # ✅ YEH STEP YAHAN AAYEGA (Setup Python ke baad)
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pytest
 
-    - name: Run Tests
-      run: |
-        pytest
+      - name: Run Tests
+        run: pytest
 
-    - name: Run App
-      run: |
-        python app.py
+      - name: Run App
+        run: python app.py
 
-    - name: Train Model
-      run: |
-        python train.py
+      - name: Train Model
+        run: python train.py
+      
