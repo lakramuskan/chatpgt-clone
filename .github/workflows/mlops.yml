@@ -23,18 +23,15 @@ jobs:
           pip install -r requirements.txt
           pip install pytest
 
-      - name: Debug Folder Structure
+      - name: Debug Files
         run: ls -R
 
       - name: Run Tests
-        working-directory: ./chatgpt-clone
         run: pytest -v
 
       - name: Run App
-        working-directory: ./chatgpt-clone
         run: python app.py
 
       - name: Train Model
-        working-directory: ./chatgpt-clone
         run: python train.py
 
