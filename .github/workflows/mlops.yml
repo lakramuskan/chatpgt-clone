@@ -23,15 +23,14 @@ jobs:
           pip install -r requirements.txt
           pip install pytest
 
-      - name: Debug Files
+      - name: Show Files (Debug)
         run: ls -R
 
       - name: Run Tests
-        run: pytest -v
+        run: pytest -v test_app.py
 
       - name: Run App
         run: python app.py
 
       - name: Train Model
         run: python train.py
-
